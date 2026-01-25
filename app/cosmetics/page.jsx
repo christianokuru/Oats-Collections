@@ -1,7 +1,5 @@
 'use client'
 
-export const dynamic = 'force-dynamic'
-
 import { useState, useMemo } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
@@ -11,6 +9,8 @@ import { useCart } from '@/context/CartContext'
 import { useFavorites } from '@/context/FavoritesContext'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
+
+export const dynamic = 'force-dynamic'
 
 export default function CosmeticsPage() {
   const searchParams = useSearchParams()
