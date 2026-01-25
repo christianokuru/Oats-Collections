@@ -1,13 +1,21 @@
 import Stripe from 'stripe'
 import { NextResponse } from 'next/server'
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY)
-
 export async function POST(request) {
+  if (!process.env.STRIPE_SECRET_KEY) {
+    return NextResponse.json(
+      { error: 'Stripe is not configured' },
+      { status: 500 }
+    )
+  }
+
+  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY)
+
   try {
     const { items } = await request.json()
 
-    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000'
+    // Use request URL for dynamic base URL
+    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || request.nextUrl.origin
 
     // Create line items for Stripe
     const lineItems = items.map(item => {
