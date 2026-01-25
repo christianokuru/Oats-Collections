@@ -2,6 +2,17 @@ import Link from 'next/link'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
 
+export const metadata = {
+  title: 'About Us | OAT Collection',
+  description: 'Learn about OAT Collection - our journey in creating premium oat-based skincare products with natural ingredients for radiant, healthy skin.',
+  keywords: ['about oat collection', 'natural skincare brand', 'oat-based products', 'sustainable beauty', 'clean ingredients', 'cruelty-free skincare'],
+  openGraph: {
+    title: 'About Us | OAT Collection',
+    description: 'Learn about OAT Collection - our journey in creating premium oat-based skincare products.',
+    url: '/about',
+  },
+}
+
 export default function AboutPage() {
   return (
     <>

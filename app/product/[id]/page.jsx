@@ -9,6 +9,8 @@ import { Heart, Plus, Minus } from 'lucide-react'
 import { useState } from 'react'
 import Navigation from '@/components/Navigation'
 import Footer from '@/components/Footer'
+import { ProductSchema } from '@/components/structured-data/ProductSchema'
+import { BreadcrumbSchema } from '@/components/structured-data/BreadcrumbSchema'
 
 export default function ProductPage({ params }) {
   const { id } = use(params)
@@ -42,6 +44,11 @@ export default function ProductPage({ params }) {
 
   return (
     <>
+      <ProductSchema product={product} />
+      <BreadcrumbSchema items={[
+        { name: 'Home', url: '/' },
+        { name: product.name, url: `/product/${product.id}` }
+      ]} />
       <Navigation />
       <main className="bg-[#F5EDE4] min-h-screen">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20">
