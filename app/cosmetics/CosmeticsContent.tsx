@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useMemo } from 'react'
+import { useState, useMemo, useEffect } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import { Heart, Plus, Filter, X } from 'lucide-react'
@@ -15,6 +15,31 @@ export default function CosmeticsContent() {
   const [isFilterOpen, setIsFilterOpen] = useState(false)
   const { addToCart } = useCart()
   const { toggleFavorite, isFavorite } = useFavorites()
+
+  // Inject animation styles
+  useEffect(() => {
+    if (!document.getElementById('cosmetics-animations')) {
+      const style = document.createElement('style')
+      style.id = 'cosmetics-animations'
+      style.textContent = `
+        @keyframes fade-in {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+        @keyframes slide-in-left {
+          from { transform: translateX(-100%); }
+          to { transform: translateX(0); }
+        }
+        .animate-fade-in {
+          animation: fade-in 0.3s ease-out;
+        }
+        .animate-slide-in-left {
+          animation: slide-in-left 0.3s ease-out;
+        }
+      `
+      document.head.appendChild(style)
+    }
+  }, [])
 
   const filteredProducts = useMemo(() => {
     if (selectedCollection === 'ALL') return products
@@ -83,8 +108,8 @@ export default function CosmeticsContent() {
 
           {/* Mobile Filter Overlay */}
           {isFilterOpen && (
-            <div className="md:hidden fixed inset-0 bg-black/50 z-40" onClick={() => setIsFilterOpen(false)}>
-              <div className="fixed left-0 top-0 bottom-0 w-64 bg-[#F5EDE4] p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
+            <div className="md:hidden fixed inset-0 bg-black/50 z-40 animate-fade-in" onClick={() => setIsFilterOpen(false)}>
+              <div className="fixed left-0 top-0 bottom-0 w-64 bg-[#F5EDE4] p-6 shadow-xl animate-slide-in-left" onClick={(e) => e.stopPropagation()}>
                 <div className="flex justify-between items-center mb-6">
                   <h2 className="text-[#5D4E37] text-sm tracking-wider font-medium">COLLECTIONS</h2>
                   <button onClick={() => setIsFilterOpen(false)}>

@@ -15,9 +15,9 @@ export default function Bestsellers() {
       <div className="max-w-7xl mx-auto">
         <div className="flex max-sm:flex-col justify-between items-center max-sm:items-start mb-12 max-md:mb-8 max-sm:mb-6 max-sm:gap-3">
           <h2 className="text-[#5D4E37] text-4xl md:text-7xl max-md:text-5xl max-sm:text-3xl font-serif font-light">Bestsellers</h2>
-          <a href="#" className="text-[#8B7355] text-xs max-sm:text-[0.65rem] tracking-wider hover:text-[#5D4E37] transition">
+          <Link href="/cosmetics" className="text-[#8B7355] text-xs max-sm:text-[0.65rem] tracking-wider hover:text-[#5D4E37] transition">
             CHOOSE BY SKIN NEEDS →
-          </a>
+          </Link>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 max-md:gap-4 max-sm:gap-3">

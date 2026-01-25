@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 export default function Hero() {
   return (
     <section className="bg-[#F5EDE4] py-36 max-md:py-20 max-sm:py-28 px-4 sm:px-6 lg:px-8 relative">
@@ -25,9 +27,9 @@ export default function Hero() {
         </div>
 
         <div className="flex max-md:flex-col justify-between items-end max-md:items-start max-md:gap-6 max-md:mt-8">
-          <button className="border border-[#8B7355] text-[#8B7355] px-8 py-3 hover:bg-[#8B7355] hover:text-white transition text-xs tracking-wider max-sm:px-6 max-sm:py-2.5 max-sm:text-[0.65rem]">
+          <Link href="/cosmetics" className="border border-[#8B7355] text-[#8B7355] px-8 py-3 hover:bg-[#8B7355] hover:text-white transition text-xs tracking-wider max-sm:px-6 max-sm:py-2.5 max-sm:text-[0.65rem] inline-block text-center">
             SHOP NOW
-          </button>
+          </Link>
 
           <p className="text-[#8B7355] text-[0.71rem] leading-relaxed max-w-xs text-right max-md:text-left max-md:max-w-full max-sm:text-[0.65rem]">
             A complex of essential oils of grapefruit, lemon and mint, be bathed in the line

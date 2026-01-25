@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 const products = [
   { id: 1, image: '/products/product1.png' },
   { id: 2, image: '/products/product2.png' },
@@ -30,9 +32,9 @@ export default function ProductGrid() {
           <p className="text-[#8B7355] text-xs max-sm:text-[0.65rem] mb-6 max-sm:mb-4">
             A complex of essential oils of grapefruit, lemon and mint, included in the line
           </p>
-          <button className="border border-[#8B7355] text-[#8B7355] px-8 py-3 max-sm:px-6 max-sm:py-2.5 hover:bg-[#8B7355] hover:text-white transition text-sm max-sm:text-xs tracking-wider">
+          <Link href="/cosmetics" className="border border-[#8B7355] text-[#8B7355] px-8 py-3 max-sm:px-6 max-sm:py-2.5 hover:bg-[#8B7355] hover:text-white transition text-sm max-sm:text-xs tracking-wider inline-block text-center">
             SHOP NOW
-          </button>
+          </Link>
         </div>
       </div>
     </section>
