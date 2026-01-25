@@ -13,6 +13,7 @@ export default function Search() {
   const [results, setResults] = useState([])
   const [debouncedQuery, setDebouncedQuery] = useState('')
   const timeoutRef = useRef(null)
+  const inputRef = useRef(null)
 
   useEffect(() => {
     timeoutRef.current = setTimeout(() => {
@@ -47,6 +48,10 @@ export default function Search() {
       setQuery('')
       setDebouncedQuery('')
       setResults([])
+      // Focus input after sidebar opens
+      setTimeout(() => {
+        inputRef.current?.focus()
+      }, 100)
     }
   }, [isOpen])
 
@@ -79,12 +84,12 @@ export default function Search() {
             <div className="relative">
               <SearchIcon className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[#8B7355] w-5 h-5" />
               <input
+                ref={inputRef}
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search products..."
                 className="w-full pl-12 pr-4 py-3 bg-white border border-[#D4C4B0] text-[#5D4E37] placeholder:text-[#8B7355] focus:outline-none focus:border-[#8B7355] transition"
-                autoFocus
               />
             </div>
           </div>
