@@ -70,7 +70,13 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-[#D4C4B0] pt-8 max-md:pt-6 max-sm:pt-4 flex flex-col md:flex-row justify-between items-center max-md:items-start text-xs max-sm:text-[0.65rem] text-[#8B7355]">
-          <p>© BODY REPUBLIC. ALL RIGHTS RESERVED</p>
+          <div className="space-y-2">
+            <p>© BODY REPUBLIC. ALL RIGHTS RESERVED</p>
+            <p>
+              MADE WITH LOVE BY{" "}
+              <a href="https://kylva.com" target="_blank" rel="noopener" className="underline underline-offset-4 hover:text-[#5D4E37] transition">KYLVA</a>
+            </p>
+          </div>
           <div className="flex flex-col md:flex-row md:space-x-6 max-md:space-y-2 mt-4 md:mt-0">
             <a href="#" className="hover:text-[#5D4E37] transition">TERMS & CONDITIONS</a>
             <a href="#" className="hover:text-[#5D4E37] transition">PRIVACY POLICY</a>
